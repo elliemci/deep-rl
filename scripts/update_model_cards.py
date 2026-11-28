@@ -4,7 +4,8 @@
     python scripts/update_model_cards.py tqc-PandaPickAndPlace-v3            # print diff + files, change nothing
     python scripts/update_model_cards.py tqc-PandaPickAndPlace-v3 --push     # really upload (needs a write token)
 
-Only models listed in CARDS are supported. The card is REBUILT FROM SCRATCH (YAML header and text), because
+Only models listed in CARDS are supported. Numbers in the ML-Agents cards come from each model repo's own
+`run_logs/training_status.json` and `configuration.yaml`; they are written out here and each card names its source. The card is REBUILT FROM SCRATCH (YAML header and text), because
 `huggingface_sb3.package_to_hub` / `rl_zoo3.push_to_hub` overwrite README.md with a generic card every time they run.
 The current Hub card is only read to print the diff (no token needed for a dry run). Run this after every model push.
 `--push` uses the token from `huggingface-cli login` / HF_TOKEN and uploads, in ONE commit: README.md and the
@@ -18,7 +19,6 @@ import sys
 from pathlib import Path
 
 import yaml
-from huggingface_hub import HfApi, hf_hub_download
 
 ROOT = Path(__file__).resolve().parent.parent
 OWNER = "elliemci"
@@ -87,15 +87,179 @@ for _ in range(50):
 ```
 """.replace("{github}", GITHUB)
 
+NO_VIEWER = """
+## Watch the agent play
+
+The Hugging Face browser demo for this environment currently hangs on model search, so no replay is available.
+"""
+IMAGES = "https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en"
+VERSIONS = "ML-Agents 1.2.0.dev0, PyTorch {} (`run_logs/training_status.json` metadata)"
+
+
+def course_image(path, env):
+    """Hotlinked course picture, always labelled: it is not a replay of the model."""
+    return (f"![{env}: course illustration, not my agent]({IMAGES}/{path})\n\n"
+            "*Course illustration, not my agent (image from the Hugging Face Deep RL Course).*")
+
+
+def unity_body(algo, env, media, intro, results, training, unit_dir, run_id, watch=""):
+    run_id = f'"{run_id}"' if " " in run_id else run_id
+    return f"""
+# **{algo}** agent playing **{env}**
+
+{media}
+
+{intro}
+
+## Results
+
+{results}
+
+## Training
+
+{training}
+* Full config: `configuration.yaml` in this repo. Notebook and notes:
+  [GitHub]({GITHUB}/tree/main/units/{unit_dir}).
+{watch}
+## Download
+
+```bash
+mlagents-load-from-hf --repo-id="{OWNER}/{{repo}}" --local-dir="./downloads"
+```
+
+## Resume training
+
+```bash
+mlagents-learn <your_configuration_file_path.yaml> --run-id={run_id} --resume
+```
+"""
+
+
+HUGGY_BODY = unity_body(
+    "PPO", "Huggy", course_image("notebooks/unit-bonus1/huggy-cover.jpeg", "Huggy"),
+    """A [PPO](https://arxiv.org/abs/1707.06347) agent trained with the
+[Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents) toolkit on **Huggy**, where a dog learns to fetch a stick, as the
+[Bonus Unit 1](https://huggingface.co/learn/deep-rl-course/unitbonus1/introduction) project of the Hugging Face Deep RL Course.""",
+    """| | |
+|---|---|
+| Steps trained | 2,000,007 (`max_steps` 2M) |
+| Mean reward at the final checkpoint | **3.79** |
+| Range over the 11 recorded checkpoints | 3.55 to 4.14 |
+
+Source: `run_logs/training_status.json`; `max_steps` from `configuration.yaml`. These are training-time mean rewards from the
+stochastic policy, **not** a separate evaluation. Evaluation of the final model: not recorded.""",
+    f"""* Trainer `ppo`, behaviour `Huggy`, run id `Huggy`, 1 environment. {VERSIONS.format("2.8.0")}.
+* Hyperparameters: batch 2048, buffer 20480, learning rate 3e-4 (linear), beta 5e-3, epsilon 0.2, lambda 0.95, 3 epochs,
+  network 3 x 512 with observation normalization, gamma 0.995, time horizon 1000.""",
+    "train-hf-environment", "Huggy", watch=NO_VIEWER)
+
+SNOWBALL_BODY = unity_body(
+    "PPO", "SnowballTarget", course_image("unit7/snowballtarget.gif", "SnowballTarget"),
+    """A [PPO](https://arxiv.org/abs/1707.06347) agent trained with the
+[Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents) toolkit on **SnowballTarget**, where the agent throws snowballs at
+targets, as a [Unit 5](https://huggingface.co/learn/deep-rl-course/unit5/introduction) project of the Hugging Face Deep RL Course.""",
+    """| | |
+|---|---|
+| Steps trained | 4,059,440 (the run stopped at 4.06M of `max_steps` 5M) |
+| Mean reward at the final checkpoint | not recorded (`reward: null`) |
+| Last recorded mean reward, at 3,999,976 steps | **28.82** |
+
+Source: `run_logs/training_status.json`; `max_steps` from `configuration.yaml`. The reward is a training-time mean from the
+stochastic policy, **not** a separate evaluation, and it belongs to an earlier checkpoint than the final model.
+The run was resumed several times (7 TensorBoard event files in `SnowballTarget/`).""",
+    f"""* Trainer `ppo`, behaviour `SnowballTarget`, run id `SnowballTarget1`, 1 environment. {VERSIONS.format("2.2.2")}.
+* Hyperparameters: batch 128, buffer 2048, learning rate 1e-3 (linear), beta 5e-3, epsilon 0.2, lambda 0.95, 3 epochs,
+  network 2 x 256, gamma 0.99, time horizon 64.""",
+    "unit5-ml-agents", "SnowballTarget1", watch=NO_VIEWER)
+
+PYRAMIDS_BODY = unity_body(
+    "PPO", "Pyramids", course_image("unit7/pyramids.gif", "Pyramids"),
+    """A [PPO](https://arxiv.org/abs/1707.06347) agent with [Random Network Distillation](https://arxiv.org/abs/1810.12894) (RND)
+curiosity, trained with the [Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents) toolkit on **Pyramids**, where the agent
+has to press a button, knock over the pyramid that appears and reach the gold brick, as a
+[Unit 5](https://huggingface.co/learn/deep-rl-course/unit5/introduction) project of the Hugging Face Deep RL Course.""",
+    """| | |
+|---|---|
+| Steps trained | 3,000,006 (`max_steps` 3M) |
+| Mean reward at the final checkpoint | **1.90** |
+
+Source: `run_logs/training_status.json`; `max_steps` from `configuration.yaml`. This is a training-time mean reward from the
+stochastic policy, **not** a separate evaluation. Evaluation of the final model: not recorded.""",
+    f"""* Trainer `ppo`, behaviour `Pyramids`, run id `Pyramids Training`, 1 environment. {VERSIONS.format("2.8.0")}.
+* Hyperparameters: batch 128, buffer 2048, learning rate 3e-4 (linear), beta 0.01, epsilon 0.2, lambda 0.95, 3 epochs,
+  network 2 x 512, time horizon 128.
+* Rewards: extrinsic (gamma 0.99, strength 1.0) and RND (gamma 0.99, strength 0.01, learning rate 1e-4).""",
+    "unit5-ml-agents", "Pyramids Training", watch=NO_VIEWER)
+
+SOCCER_BODY = unity_body(
+    "POCA", "SoccerTwos", "![replay](replay.gif)",
+    """A [POCA](https://arxiv.org/abs/2111.05992) (multi-agent PPO-style trainer with a shared critic) team trained with the
+[Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents) toolkit on the 2-vs-2 soccer environment **SoccerTwos**, as the
+[Unit 7](https://huggingface.co/learn/deep-rl-course/unit7/introduction) project of the Hugging Face Deep RL Course.
+The clip is a screen recording of this model playing against itself in the Hugging Face browser viewer.""",
+    """| | |
+|---|---|
+| Steps trained | 11,000,010 (`max_steps` 11M) |
+| Self-play ELO at the end | **1531.96** (initial ELO 1200) |
+
+Source: `run_logs/training_status.json`; `max_steps` and initial ELO from `configuration.yaml`.
+ELO is measured only against earlier snapshots of this same agent during self-play, so it shows the team improving over
+its own history, **not** strength against an outside opponent. There is no per-agent reward to report: the checkpoint
+rewards in `training_status.json` are 0.0 in this zero-sum game. Evaluation against a fixed baseline: not recorded.
+One training run, resumed several times (6 TensorBoard event files in `SoccerTwos/`).""",
+    f"""* Trainer `poca`, behaviour `SoccerTwos`, run id `SoccerTwos1`, 1 environment. {VERSIONS.format("2.3.1")}.
+* Hyperparameters: batch 2048, buffer 20480, learning rate 3e-4 (constant), beta 5e-3, epsilon 0.2, lambda 0.95, 3 epochs,
+  network 2 x 512, gamma 0.99, time horizon 1000.
+* Self-play: `window` 15, `save_steps` 60000, `swap_steps` 3000, `team_change` 300000,
+  `play_against_latest_model_ratio` 0.6.""",
+    "unit7-multi-agent", "SoccerTwos1",
+    watch="""
+## Watch the agent play
+
+1. Open <https://huggingface.co/spaces/unity/ML-Agents-SoccerTwos>.
+2. Enter `elliemci` and choose `elliemci/poca-SoccerTwos`, then the `SoccerTwos.onnx` file.
+3. Click "Watch the agent play".
+""")
+
+
+def unity_card(env, algo, body, metric, repo, extra_tags=(), files=None):
+    """`library_name: ml-agents` and the ML-Agents-<env> tag are what the Hub viewer and course checks look for."""
+    return dict(
+        library="ml-agents",
+        tags=[env, "deep-reinforcement-learning", "reinforcement-learning", f"ML-Agents-{env}", *extra_tags],
+        body=body.replace("{repo}", repo),
+        model_name=algo,
+        env=env,
+        metrics=[metric],
+        files=files or {},
+        message="Model card: results with sources, training config, links",
+    )
+
+
 CARDS = {
+    "ppo-Huggy": unity_card("Huggy", "PPO", HUGGY_BODY,
+                            ("mean_reward", 3.79, "training mean reward at 2,000,007 steps"), "ppo-Huggy"),
+    "ppo-Snowball-Target": unity_card("SnowballTarget", "PPO", SNOWBALL_BODY,
+                                      ("mean_reward", 28.82, "training mean reward at 3,999,976 steps"),
+                                      "ppo-Snowball-Target"),
+    "ppo-Pyramids": unity_card("Pyramids", "PPO", PYRAMIDS_BODY,
+                               ("mean_reward", 1.90, "training mean reward at 3,000,006 steps"), "ppo-Pyramids",
+                               extra_tags=["rnd"]),
+    "poca-SoccerTwos": unity_card("SoccerTwos", "POCA", SOCCER_BODY,
+                                  ("elo", 1531.96, "self-play ELO (start 1200)"), "poca-SoccerTwos",
+                                  extra_tags=["poca", "multi-agent"],
+                                  files={"replay.gif": ROOT / "assets/gifs/poca-SoccerTwos.gif"}),
     "tqc-PandaPickAndPlace-v3": dict(
         body=TQC_BODY,
-        extra_tags=["her", "tqc", "panda-gym"],
+        library="stable-baselines3",
+        tags=["PandaPickAndPlace-v3", "deep-reinforcement-learning", "reinforcement-learning", "stable-baselines3",
+              "her", "tqc", "panda-gym"],
         model_name="TQC",
         env="PandaPickAndPlace-v3",
         metrics=[("mean_reward", "-30.86 +/- 21.70"), ("success_rate", "44.20")],  # 500 episodes, 2M steps
         files={"eval_curve.png": ROOT / "assets/plots/tqc_eval_curve.png",
                "replay.gif": ROOT / "assets/gifs/tqc-PandaPickAndPlace-v3.gif"},
+        message="Model card: results vs A2C, learning curve, usage, links",
     ),
 }
 
@@ -105,17 +269,20 @@ def split_card(text):
     return (yaml.safe_load(m.group(1)), m.group(2)) if m else ({}, text)
 
 
-def build(repo_id, spec, old_text=None):
-    """Card from scratch: nothing is carried over from the card currently on the Hub."""
+def build(spec):
+    """Card from scratch: nothing is carried over from the card currently on the Hub.
+    A metric is (type, value) or (type, value, display name)."""
+    metrics = [{"type": m[0], "value": m[1], "name": m[2] if len(m) > 2 else m[0], "verified": False}
+               for m in spec["metrics"]]
     meta = {
-        "library_name": "stable-baselines3",
-        "tags": [spec["env"], "deep-reinforcement-learning", "reinforcement-learning", "stable-baselines3"] + spec["extra_tags"],
+        "library_name": spec["library"],
+        "tags": spec["tags"],
         "model-index": [{
             "name": spec["model_name"],
             "results": [{
                 "task": {"type": "reinforcement-learning", "name": "reinforcement-learning"},
                 "dataset": {"name": spec["env"], "type": spec["env"]},
-                "metrics": [{"type": t, "value": v, "name": t, "verified": False} for t, v in spec["metrics"]],
+                "metrics": metrics,
             }],
         }],
     }
@@ -128,10 +295,11 @@ def main():
     ap.add_argument("model", choices=sorted(CARDS))
     ap.add_argument("--push", action="store_true", help="really upload (default: dry run)")
     a = ap.parse_args()
+    from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download  # not needed to build a card (tests)
     spec, repo_id = CARDS[a.model], f"{OWNER}/{a.model}"
 
     old = Path(hf_hub_download(repo_id, "README.md")).read_text()
-    new = build(repo_id, spec, old)
+    new = build(spec)
     for name, path in spec["files"].items():
         if not path.exists():
             sys.exit(f"missing local file for upload: {path}")
@@ -139,15 +307,15 @@ def main():
     print(f"=== {repo_id}: README.md diff (- current, + new) ===")
     sys.stdout.writelines(difflib.unified_diff(old.splitlines(True), new.splitlines(True), "README.md (hub)", "README.md (new)", n=1))
     print("\n=== files that would be uploaded in the same commit ===")
+    print("  README.md")
     for name, path in spec["files"].items():
         print(f"  {name:16s} <- {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
     if not a.push:
         print("\nDRY RUN: nothing was changed. Re-run with --push to upload.")
         return
-    from huggingface_hub import CommitOperationAdd
     ops = [CommitOperationAdd("README.md", io.BytesIO(new.encode()))]
     ops += [CommitOperationAdd(n, str(p)) for n, p in spec["files"].items()]
-    info = HfApi().create_commit(repo_id, ops, commit_message="Model card: results vs A2C, learning curve, usage, links")
+    info = HfApi().create_commit(repo_id, ops, commit_message=spec["message"])
     print("pushed:", info.commit_url)
 
 

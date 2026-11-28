@@ -8,6 +8,8 @@
 # GIF: 320 px wide, <=10 fps, 7 s from the end of short episodes (<=15 s) or the most active part of longer videos, two-pass palette (ffmpeg),
 #      then gifsicle -O3 --lossy=80 if gifsicle is installed.
 # If a GIF is larger than $MAX_KB KB it is re-rendered with a lower frame rate, width and palette until it fits.
+# Unity screen recordings: recordings/<repo-name>.mp4 (gitignored). Optional recordings/<repo-name>.window = "START LEN [WIDTH]" (seconds, px)
+#      picks the clip by hand instead of the automatic window, so the GIF can be rebuilt from the same recording.
 # Output: assets/gifs/<repo-name>.gif, plus assets/gifs/manifest.tsv (agent, source, duration, size).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
@@ -41,17 +43,18 @@ have_gifsicle=0; command -v gifsicle >/dev/null && have_gifsicle=1
 
 build() { # name src_video source_label
   local name="$1" src="$2" label="$3" gif="$OUT/$1.gif"
-  local dur fps start len
+  local dur fps start len width="${WIN_W:-$WIDTH}" want="${WIN_LEN:-$LEN}"
   dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$src")
   fps=$(ffprobe -v error -select_streams v:0 -show_entries stream=r_frame_rate -of csv=p=0 "$src" | awk -F/ '{printf "%d", ($2?$1/$2:$1)+0.5}')
   [ "$fps" -gt "$FPS" ] && fps=$FPS; [ "$fps" -lt 1 ] && fps=1
   # Short episode videos (<=15 s): take the LAST $LEN s, where the outcome (landing, goal) is. Longer videos: most active window.
-  if awk -v d="$dur" -v l="$LEN" 'BEGIN{exit !(d<=15 && d>l)}'; then start=$(awk -v d="$dur" -v l="$LEN" 'BEGIN{printf "%.2f", d-l}')
+  if [ -n "${WIN_START:-}" ]; then start="$WIN_START"
+  elif awk -v d="$dur" -v l="$LEN" 'BEGIN{exit !(d<=15 && d>l)}'; then start=$(awk -v d="$dur" -v l="$LEN" 'BEGIN{printf "%.2f", d-l}')
   else start=$("$PY" scripts/_pick_window.py "$src" "$LEN" 2>/dev/null || echo 0); fi
-  len=$(awk -v d="$dur" -v s="$start" -v l="$LEN" 'BEGIN{r=d-s; print (r<l?r:l)}')
+  len=$(awk -v d="$dur" -v s="$start" -v l="$want" 'BEGIN{r=d-s; print (r<l?r:l)}')
   # attempts: "fps width colors"; the first is the default quality, later ones trade quality for size
   local attempt a_fps a_w a_c vf size_kb=0 used=""
-  for attempt in "$fps $WIDTH 256" "$((fps<8?fps:8)) 288 128" "$((fps<6?fps:6)) 256 128" "$((fps<5?fps:5)) 240 96" "4 224 64"; do
+  for attempt in "$fps $width 256" "$((fps<8?fps:8)) 288 128" "$((fps<6?fps:6)) 256 128" "$((fps<5?fps:5)) 240 96" "4 224 64"; do
     read -r a_fps a_w a_c <<< "$attempt"
     vf="fps=$a_fps,scale=$a_w:-1:flags=lanczos"
     ffmpeg -v error -y -ss "$start" -t "$len" -i "$src" -vf "$vf,palettegen=max_colors=$a_c:stats_mode=diff" "$tmp/pal.png"
@@ -82,7 +85,11 @@ for row in "${AGENTS[@]}"; do
 done
 
 for name in "${UNITY[@]}"; do
-  if [ -f "recordings/$name.mp4" ] && { [ ! -f "$OUT/$name.gif" ] || [ $FORCE = 1 ]; }; then build "$name" "recordings/$name.mp4" recording
+  if [ -f "recordings/$name.mp4" ] && { [ ! -f "$OUT/$name.gif" ] || [ $FORCE = 1 ]; }; then
+    WIN_START=""; WIN_LEN=""; WIN_W=""
+    [ -f "recordings/$name.window" ] && read -r WIN_START WIN_LEN WIN_W < "recordings/$name.window"
+    [ $FORCE = 1 ] && sed -i '' "/^$name\t/d" "$OUT/manifest.tsv"
+    build "$name" "recordings/$name.mp4" recording
   elif [ ! -f "$OUT/$name.gif" ]; then echo "wait $name (waiting for screen recording: recordings/$name.mp4)"; fi
 done
 echo; column -t -s$'\t' "$OUT/manifest.tsv"; du -ch "$OUT"/*.gif | tail -1
