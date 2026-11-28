@@ -22,7 +22,7 @@ from the course material.
 - Status of each notebook: NOTEBOOK_STATUS.md.
 
 ## Skills (tools to use)
-- gh (PRs, checks, issues), hf CLI / huggingface_hub (read-only unless approved), ffmpeg + gifsicle
+- gh (PRs, checks, issues), hf CLI / huggingface_hub (read-only unless approved), ffmpeg + gifsicle (optional)
   (scripts/make_gifs.sh), nbformat / nbdime (notebooks), pytest (tests/), scripts/update_model_cards.py.
 
 ## Done when
