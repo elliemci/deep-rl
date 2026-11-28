@@ -19,9 +19,9 @@ and helps when the environment's own reward is rare.
 
 *SnowballTarget: course illustration, not my agent (image from the Hugging Face Deep RL Course).*
 
-![Pyramids: course illustration, not my agent](https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit7/pyramids.gif)
+[Pyramids animation](https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit7/pyramids.gif) (9.7 MB, too large to display here)
 
-*Pyramids: course illustration, not my agent (image from the Hugging Face Deep RL Course).*
+*Pyramids: course illustration, not my agent (from the Hugging Face Deep RL Course).*
 
 ## Results
 

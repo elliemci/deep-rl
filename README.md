@@ -9,7 +9,8 @@ plus follow-up experiments. Each result below names the file it comes from.
 
 ## Agent gallery
 
-17 agents. Animations are my own agents; the three pictures badged "environment preview, not my agent" are course images.
+17 agents. The animations without a badge are my own agents. Cards badged "environment preview, not my agent" show
+or link to course images.
 Results are not comparable across environments, and the evaluation protocols differ (see each card).
 
 <table>
@@ -104,7 +105,7 @@ training mean reward 28.82 at 3,999,976 steps; final model (4,059,440 steps) not
 </tr>
 <tr>
 <td width="33%" valign="top">
-<img src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit7/pyramids.gif" width="100%" alt="Pyramids: environment preview, not my agent"><br>
+<a href="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit7/pyramids.gif">Pyramids course animation</a> (9.7 MB, too large to display here)<br>
 <img src="https://img.shields.io/badge/environment%20preview-not%20my%20agent-orange" alt="environment preview, not my agent"><br>
 <b>Pyramids (Unity ML-Agents, no version id)</b><br>
 PPO + RND<br>
