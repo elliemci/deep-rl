@@ -44,7 +44,15 @@ def test_course_images_are_hotlinked_and_labelled(name):
     card = umc.CARDS[name]
     assert COURSE_IMAGES in card["body"] and "Course illustration, not my agent" in card["body"]
     assert not card["files"], "course images must not be uploaded"
-    assert "Watch the agent play" not in card["body"], "this web viewer does not work"
+    assert "currently hangs on model search, so no replay is available" in card["body"]
+    assert "huggingface.co/spaces/" not in card["body"], "no link to a viewer that does not work"
+
+
+@pytest.mark.parametrize("name", sorted(UNITY))
+def test_unity_metric_values_are_numbers(name):
+    meta, _ = umc.split_card(umc.build(umc.CARDS[name]))
+    for metric in meta["model-index"][0]["results"][0]["metrics"]:
+        assert isinstance(metric["value"], (int, float)), metric
 
 
 def test_soccer_card_uses_own_replay_and_working_viewer():

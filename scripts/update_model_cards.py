@@ -87,6 +87,11 @@ for _ in range(50):
 ```
 """.replace("{github}", GITHUB)
 
+NO_VIEWER = """
+## Watch the agent play
+
+The Hugging Face browser demo for this environment currently hangs on model search, so no replay is available.
+"""
 IMAGES = "https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en"
 VERSIONS = "ML-Agents 1.2.0.dev0, PyTorch {} (`run_logs/training_status.json` metadata)"
 
@@ -146,7 +151,7 @@ stochastic policy, **not** a separate evaluation. Evaluation of the final model:
     f"""* Trainer `ppo`, behaviour `Huggy`, run id `Huggy`, 1 environment. {VERSIONS.format("2.8.0")}.
 * Hyperparameters: batch 2048, buffer 20480, learning rate 3e-4 (linear), beta 5e-3, epsilon 0.2, lambda 0.95, 3 epochs,
   network 3 x 512 with observation normalization, gamma 0.995, time horizon 1000.""",
-    "train-hf-environment", "Huggy")
+    "train-hf-environment", "Huggy", watch=NO_VIEWER)
 
 SNOWBALL_BODY = unity_body(
     "PPO", "SnowballTarget", course_image("unit7/snowballtarget.gif", "SnowballTarget"),
@@ -165,7 +170,7 @@ The run was resumed several times (7 TensorBoard event files in `SnowballTarget/
     f"""* Trainer `ppo`, behaviour `SnowballTarget`, run id `SnowballTarget1`, 1 environment. {VERSIONS.format("2.2.2")}.
 * Hyperparameters: batch 128, buffer 2048, learning rate 1e-3 (linear), beta 5e-3, epsilon 0.2, lambda 0.95, 3 epochs,
   network 2 x 256, gamma 0.99, time horizon 64.""",
-    "unit5-ml-agents", "SnowballTarget1")
+    "unit5-ml-agents", "SnowballTarget1", watch=NO_VIEWER)
 
 PYRAMIDS_BODY = unity_body(
     "PPO", "Pyramids", course_image("unit7/pyramids.gif", "Pyramids"),
@@ -184,7 +189,7 @@ stochastic policy, **not** a separate evaluation. Evaluation of the final model:
 * Hyperparameters: batch 128, buffer 2048, learning rate 3e-4 (linear), beta 0.01, epsilon 0.2, lambda 0.95, 3 epochs,
   network 2 x 512, time horizon 128.
 * Rewards: extrinsic (gamma 0.99, strength 1.0) and RND (gamma 0.99, strength 0.01, learning rate 1e-4).""",
-    "unit5-ml-agents", "Pyramids Training")
+    "unit5-ml-agents", "Pyramids Training", watch=NO_VIEWER)
 
 SOCCER_BODY = unity_body(
     "POCA", "SoccerTwos", "![replay](replay.gif)",
@@ -233,12 +238,12 @@ def unity_card(env, algo, body, metric, repo, extra_tags=(), files=None):
 
 CARDS = {
     "ppo-Huggy": unity_card("Huggy", "PPO", HUGGY_BODY,
-                            ("mean_reward", "3.79", "training mean reward at 2,000,007 steps"), "ppo-Huggy"),
+                            ("mean_reward", 3.79, "training mean reward at 2,000,007 steps"), "ppo-Huggy"),
     "ppo-Snowball-Target": unity_card("SnowballTarget", "PPO", SNOWBALL_BODY,
-                                      ("mean_reward", "28.82", "training mean reward at 3,999,976 steps"),
+                                      ("mean_reward", 28.82, "training mean reward at 3,999,976 steps"),
                                       "ppo-Snowball-Target"),
     "ppo-Pyramids": unity_card("Pyramids", "PPO", PYRAMIDS_BODY,
-                               ("mean_reward", "1.90", "training mean reward at 3,000,006 steps"), "ppo-Pyramids",
+                               ("mean_reward", 1.90, "training mean reward at 3,000,006 steps"), "ppo-Pyramids",
                                extra_tags=["rnd"]),
     "poca-SoccerTwos": unity_card("SoccerTwos", "POCA", SOCCER_BODY,
                                   ("elo", 1531.96, "self-play ELO (start 1200)"), "poca-SoccerTwos",
