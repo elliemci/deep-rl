@@ -13,16 +13,15 @@ from the course material.
 
 ## Context
 - Course: huggingface.co/learn/deep-rl-course. Notebooks come from huggingface/deep-rl-class.
-- My work beyond the course so far: Optuna/RL-Zoo tuning for SpaceInvaders DQN, PPO from scratch
-  (CleanRL, retrained to 239.4 ± 31.5), TQC+HER for PandaPickAndPlace (44.2% success at 2M steps,
-  500 episodes; the course's A2C 3% (100 episodes), the extra VizDoom deadly_corridor scenario, and the
-  gymnasium/LunarLander-v3 migration fixes.
+- My work beyond the course so far: Optuna/RL-Zoo tuning for SpaceInvaders DQN, PPO from scratch:
+  CleanRL, retrained to 239.4 ± 31.5; TQC+HER for PandaPickAndPlace - 44.2% success at 2M steps, 500 episodes; 
+  the course's A2C 3%, 100 episodes; the extra VizDoom deadly_corridor scenario, and the gymnasium/LunarLander-v3 migration fixes.
 - Not my work: the BeamRider agent (pretrained download), the course images.
 - Unity web viewers: only SoccerTwos works; Huggy, Pyramids and SnowballTarget hang.
 - Status of each notebook: NOTEBOOK_STATUS.md.
 
 ## Skills (tools to use)
-- gh (PRs, checks, issues), hf CLI / huggingface_hub (read-only unless approved), ffmpeg + gifsicle (optional)
+- gh (PRs, checks, issues), hf CLI / huggingface_hub (read-only unless approved), ffmpeg + gifsicle
   (scripts/make_gifs.sh), nbformat / nbdime (notebooks), pytest (tests/), scripts/update_model_cards.py.
 
 ## Done when
