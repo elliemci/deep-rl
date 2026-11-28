@@ -23,6 +23,7 @@ from the course material.
 ## Skills (tools to use)
 - gh (PRs, checks, issues), hf CLI / huggingface_hub (read-only unless approved), ffmpeg + gifsicle
   (scripts/make_gifs.sh), nbformat / nbdime (notebooks), pytest (tests/), scripts/update_model_cards.py.
+- Local Python environment: venv/ activate with source venv/bin/activate
 
 ## Done when
 - [ ] Root README: gallery for every agent (GIF or labelled course preview, algorithm, result, HF link),
