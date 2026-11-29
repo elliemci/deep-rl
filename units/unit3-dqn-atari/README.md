@@ -25,7 +25,7 @@ Compared with the [course notebook](https://github.com/huggingface/deep-rl-class
 * Keeps three config files in [`configs/`](configs): a short 50,000-step `dqn.yml`, a 10,000,000-step `dqn_0.yml` and a tuned `best_params.yml`.
 * Beyond the notebook: an Optuna study (the course covers Optuna in [a bonus unit](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unitbonus2/optuna.mdx)).
 
-The published agent's [`config.yml`](https://huggingface.co/elliemci/dqn-SpaceInvadersNoFrameskip-v4/blob/main/config.yml) records 10,000,000 timesteps, batch size 32 and learning rate 0.0001. Details: [`results/course_diff.md`](results/course_diff.md).
+The published agent's [`config.yml`](https://huggingface.co/elliemci/dqn-SpaceInvadersNoFrameskip-v4/blob/main/config.yml) records 10,000,000 timesteps, batch size 32 and learning rate 0.0001. The published weights are the best model of that run, saved at 3,750,000 steps (the `data` file in the [model zip](https://huggingface.co/elliemci/dqn-SpaceInvadersNoFrameskip-v4/blob/main/dqn-SpaceInvadersNoFrameskip-v4.zip)). Details: [`results/course_diff.md`](results/course_diff.md).
 
 ## Results
 

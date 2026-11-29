@@ -1,0 +1,22 @@
+---
+library_name: stable-baselines3
+tags:
+- SpaceInvadersNoFrameskip-v4
+- deep-reinforcement-learning
+- reinforcement-learning
+- stable-baselines3
+model-index:
+- name: DQN
+  results:
+  - task:
+      type: reinforcement-learning
+      name: reinforcement-learning
+    dataset:
+      name: SpaceInvadersNoFrameskip-v4
+      type: SpaceInvadersNoFrameskip-v4
+    metrics:
+    - type: mean_reward
+      value: 986.50 +/- 474.08
+      name: mean_reward
+      verified: false
+---

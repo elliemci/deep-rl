@@ -160,8 +160,8 @@ mean reward 13.81 ± 4.52 (episodes not recorded)<br>
 <img src="assets/gifs/deadly_corridor_experiment.gif" width="100%" alt="APPO (Sample Factory, extra scenario) agent on VizDoom doom_deadly_corridor"><br>
 <b>VizDoom doom_deadly_corridor</b><br>
 APPO (Sample Factory, extra scenario)<br>
-mean reward 8.92 ± 7.43 (episodes not recorded)<br>
-<sub>Source: <a href="https://huggingface.co/elliemci/deadly_corridor_experiment/blob/main/README.md">model card</a></sub><br>
+mean reward 8.92 ± 7.43 (10 episodes)<br>
+<sub>Source: <a href="https://huggingface.co/elliemci/deadly_corridor_experiment/blob/main/README.md">model card</a>, episodes from the <a href="units/unit8b-sample-factory-vizdoom/vizDoom.ipynb">notebook output</a></sub><br>
 <sub><code>deadly_corridor_experiment</code></sub><br>
 <a href="https://huggingface.co/elliemci/deadly_corridor_experiment"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="deadly_corridor_experiment on Hugging Face"></a>
 </td>
@@ -202,7 +202,8 @@ with sampled actions it scores 158.03 ± 22.29 over 10 episodes ([model card](ht
 
 Besides Health Gathering Supreme: a course-suggested extra scenario (`doom_deadly_corridor`) that I trained and published,
 using APPO ([course page](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/hands-on-sf.mdx)): mean reward 8.92 ± 7.43
-([model card](https://huggingface.co/elliemci/deadly_corridor_experiment); evaluation episodes not recorded).
+over 10 evaluation episodes
+([model card](https://huggingface.co/elliemci/deadly_corridor_experiment); episodes from the [notebook output](units/unit8b-sample-factory-vizdoom/vizDoom.ipynb)).
 
 ### Hyperparameter search for DQN on SpaceInvaders
 

@@ -3,11 +3,15 @@
 
     python scripts/update_model_cards.py tqc-PandaPickAndPlace-v3            # print diff + files, change nothing
     python scripts/update_model_cards.py tqc-PandaPickAndPlace-v3 --push     # really upload (needs a write token)
+    python scripts/update_model_cards.py --all --out DIR                      # dry run of every card, saved to DIR
 
-Only models listed in CARDS are supported. Numbers in the ML-Agents cards come from each model repo's own
-`run_logs/training_status.json` and `configuration.yaml`; they are written out here and each card names its source. The card is REBUILT FROM SCRATCH (YAML header and text), because
-`huggingface_sb3.package_to_hub` / `rl_zoo3.push_to_hub` overwrite README.md with a generic card every time they run.
-The current Hub card is only read to print the diff (no token needed for a dry run). Run this after every model push.
+Only models listed in CARDS are supported. Numbers are written out here (ML-Agents and TQC) or in course_cards.py (the
+other agents), and each card names its source. Two kinds of card:
+* ML-Agents and TQC: REBUILT FROM SCRATCH (YAML header and text).
+* course_cards.py: the Hub's YAML header (library_name, tags, model-index) is KEPT BYTE FOR BYTE and only the text below it
+  is replaced. The build stops if the header's mean_reward is not the one the text quotes (the model was pushed again).
+`huggingface_sb3.package_to_hub` / `rl_zoo3.push_to_hub` overwrite README.md with a generic card every time they run, so run
+this after every model push. A dry run reads the public card anonymously (no token is used).
 `--push` uses the token from `huggingface-cli login` / HF_TOKEN and uploads, in ONE commit: README.md and the
 extra files listed per card. It changes a public page, so look at the dry run first.
 """
@@ -19,6 +23,9 @@ import sys
 from pathlib import Path
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from course_cards import CARDS as COURSE_CARDS  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OWNER = "elliemci"
@@ -264,14 +271,31 @@ CARDS = {
 }
 
 
+CARDS.update(COURSE_CARDS)
+
+
 def split_card(text):
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
     return (yaml.safe_load(m.group(1)), m.group(2)) if m else ({}, text)
 
 
-def build(spec):
-    """Card from scratch: nothing is carried over from the card currently on the Hub.
-    A metric is (type, value) or (type, value, display name)."""
+def keep_header(spec, old):
+    """The header of the current card, unchanged, followed by the new text."""
+    m = re.match(r"^---\n.*?\n---\n", old or "", re.S)
+    if not m:
+        raise ValueError("the current card has no YAML header to keep")
+    meta, _ = split_card(old)
+    found = [x["value"] for r in meta["model-index"][0]["results"] for x in r["metrics"] if x["type"] == "mean_reward"]
+    if found != [spec["expect"]]:
+        raise ValueError(f"model-index mean_reward is {found}, the new text quotes {spec['expect']!r}: check the result files")
+    return m.group(0) + spec["body"]
+
+
+def build(spec, old=None):
+    """The new card. `old` (the current card text) is only used, and then required, for cards that keep their header.
+    Other cards are built from scratch; a metric is (type, value) or (type, value, display name)."""
+    if spec.get("keep_header"):
+        return keep_header(spec, old)
     metrics = [{"type": m[0], "value": m[1], "name": m[2] if len(m) > 2 else m[0], "verified": False}
                for m in spec["metrics"]]
     meta = {
@@ -290,33 +314,50 @@ def build(spec):
     return f"---\n{front}\n---\n{spec['body']}"
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("model", choices=sorted(CARDS))
-    ap.add_argument("--push", action="store_true", help="really upload (default: dry run)")
-    a = ap.parse_args()
+def run(name, push, out):
     from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download  # not needed to build a card (tests)
-    spec, repo_id = CARDS[a.model], f"{OWNER}/{a.model}"
+    spec, repo_id = CARDS[name], f"{OWNER}/{name}"
 
-    old = Path(hf_hub_download(repo_id, "README.md")).read_text()
-    new = build(spec)
-    for name, path in spec["files"].items():
+    token = None if push else False  # a dry run never uses a token
+    old = Path(hf_hub_download(repo_id, "README.md", token=token)).read_bytes().decode()
+    new = build(spec, old)
+    for path in spec["files"].values():
         if not path.exists():
             sys.exit(f"missing local file for upload: {path}")
 
+    diff = "".join(difflib.unified_diff(old.splitlines(True), new.splitlines(True), "README.md (hub)", "README.md (new)", n=1))
     print(f"=== {repo_id}: README.md diff (- current, + new) ===")
-    sys.stdout.writelines(difflib.unified_diff(old.splitlines(True), new.splitlines(True), "README.md (hub)", "README.md (new)", n=1))
-    print("\n=== files that would be uploaded in the same commit ===")
+    print(diff)
+    print("=== files that would be uploaded in the same commit ===")
     print("  README.md")
-    for name, path in spec["files"].items():
-        print(f"  {name:16s} <- {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
-    if not a.push:
+    for target, path in spec["files"].items():
+        print(f"  {target:16s} <- {path.relative_to(ROOT)} ({path.stat().st_size // 1024} KB)")
+    if out:
+        out.mkdir(parents=True, exist_ok=True)
+        (out / f"{name}.md").write_text(new)
+        (out / f"{name}.diff").write_text(diff)
+    if not push:
         print("\nDRY RUN: nothing was changed. Re-run with --push to upload.")
         return
     ops = [CommitOperationAdd("README.md", io.BytesIO(new.encode()))]
     ops += [CommitOperationAdd(n, str(p)) for n, p in spec["files"].items()]
     info = HfApi().create_commit(repo_id, ops, commit_message=spec["message"])
     print("pushed:", info.commit_url)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("model", nargs="?", choices=sorted(CARDS))
+    ap.add_argument("--all", action="store_true", help="dry run of every card")
+    ap.add_argument("--push", action="store_true", help="really upload one card (default: dry run)")
+    ap.add_argument("--out", type=Path, help="also save each new card and its diff in this folder")
+    a = ap.parse_args(argv)
+    if bool(a.model) == a.all:
+        ap.error("give one model name, or --all")
+    if a.all and a.push:
+        ap.error("--push works on one model at a time")
+    for name in sorted(CARDS) if a.all else [a.model]:
+        run(name, a.push, a.out)
 
 
 if __name__ == "__main__":

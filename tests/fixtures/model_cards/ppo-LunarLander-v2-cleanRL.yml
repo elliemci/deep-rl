@@ -1,0 +1,23 @@
+---
+tags:
+- LunarLander-v3
+- ppo
+- deep-reinforcement-learning
+- reinforcement-learning
+- custom-implementation
+- deep-rl-course
+model-index:
+- name: PPO
+  results:
+  - task:
+      type: reinforcement-learning
+      name: reinforcement-learning
+    dataset:
+      name: LunarLander-v3
+      type: LunarLander-v3
+    metrics:
+    - type: mean_reward
+      value: 4.57 +/- 117.24
+      name: mean_reward
+      verified: false
+---
