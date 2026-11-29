@@ -13,3 +13,4 @@ doom_health_gathering_supreme	HF	196.26	7.0	1124	6fps 256px 128c
 deadly_corridor_experiment	HF	34.46	7.0	1094	6fps 256px 128c
 tqc-PandaPickAndPlace-v3	HF	2.00	7.0	231	10fps 320px 256c
 poca-SoccerTwos	recording	23.5	7.5	260	10fps 400px 256c
+ppo-LunarLander-v2-cleanRL	HF	3.02	7.0	69	10fps 320px 256c

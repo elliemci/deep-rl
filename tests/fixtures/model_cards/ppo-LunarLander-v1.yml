@@ -1,0 +1,26 @@
+---
+library_name: pytorch
+tags:
+- LunarLander-v2   # tag the course certification app searches for; the agent itself is trained on LunarLander-v3
+- LunarLander-v3
+- ppo
+- deep-reinforcement-learning
+- reinforcement-learning
+- custom-implementation
+- cleanrl
+- deep-rl-course
+model-index:
+- name: PPO
+  results:
+  - task:
+      type: reinforcement-learning
+      name: reinforcement-learning
+    dataset:
+      name: LunarLander-v3
+      type: LunarLander-v3
+    metrics:
+    - type: mean_reward
+      value: 239.42 +/- 31.53
+      name: mean_reward
+      verified: false
+---

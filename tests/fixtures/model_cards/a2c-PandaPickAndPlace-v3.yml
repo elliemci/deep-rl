@@ -1,0 +1,22 @@
+---
+library_name: stable-baselines3
+tags:
+- PandaPickAndPlace-v3
+- deep-reinforcement-learning
+- reinforcement-learning
+- stable-baselines3
+model-index:
+- name: A2C
+  results:
+  - task:
+      type: reinforcement-learning
+      name: reinforcement-learning
+    dataset:
+      name: PandaPickAndPlace-v3
+      type: PandaPickAndPlace-v3
+    metrics:
+    - type: mean_reward
+      value: -50.00 +/- 0.00
+      name: mean_reward
+      verified: false
+---

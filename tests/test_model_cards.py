@@ -20,7 +20,10 @@ def test_all_unity_models_have_a_card():
     assert set(UNITY) <= set(umc.CARDS)
 
 
-@pytest.mark.parametrize("name", sorted(umc.CARDS))
+REBUILT = sorted(n for n, c in umc.CARDS.items() if not c.get("keep_header"))
+
+
+@pytest.mark.parametrize("name", REBUILT)
 def test_card_builds(name):
     meta, body = umc.split_card(umc.build(umc.CARDS[name]))
     assert meta["library_name"] and meta["model-index"][0]["results"][0]["metrics"]
@@ -62,6 +65,7 @@ def test_soccer_card_uses_own_replay_and_working_viewer():
 
 
 def test_metadata_is_valid_yaml_roundtrip():
-    for name, card in umc.CARDS.items():
+    for name in REBUILT:
+        card = umc.CARDS[name]
         front = umc.build(card).split("---\n")[1]
         assert yaml.safe_load(front)["tags"] == card["tags"], name

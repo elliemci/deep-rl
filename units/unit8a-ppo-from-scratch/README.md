@@ -43,7 +43,11 @@ Training settings are in the [model card](model_card_ppo-LunarLander-v1.md).
 
 ## Preview
 
-![ppo-LunarLander-v1 agent, trained with my PPO implementation](../../assets/gifs/ppo-LunarLander-v1.gif)
+| 4,000,000-step run ([ppo-LunarLander-v1](https://huggingface.co/elliemci/ppo-LunarLander-v1)) | earlier 1,000,000-step run ([ppo-LunarLander-v2-cleanRL](https://huggingface.co/elliemci/ppo-LunarLander-v2-cleanRL)) |
+|---|---|
+| ![ppo-LunarLander-v1 agent, trained with my PPO implementation](../../assets/gifs/ppo-LunarLander-v1.gif) | ![Early PPO agent from the 1,000,000-step run](../../assets/gifs/ppo-LunarLander-v2-cleanRL.gif) |
+
+The earlier run did not learn to land reliably (4.57 ± 117.24 over 10 episodes, see Results).
 
 ## Hugging Face models
 

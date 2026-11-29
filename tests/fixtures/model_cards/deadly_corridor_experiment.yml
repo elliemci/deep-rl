@@ -1,0 +1,21 @@
+---
+library_name: sample-factory
+tags:
+- deep-reinforcement-learning
+- reinforcement-learning
+- sample-factory
+model-index:
+- name: APPO
+  results:
+  - task:
+      type: reinforcement-learning
+      name: reinforcement-learning
+    dataset:
+      name: doom_deadly_corridor
+      type: doom_deadly_corridor
+    metrics:
+    - type: mean_reward
+      value: 8.92 +/- 7.43
+      name: mean_reward
+      verified: false
+---
