@@ -33,7 +33,7 @@ Saved run settings: [`train_dir/`](train_dir). Details: [`results/course_diff.md
 | model | mean reward ± std | evaluation episodes | result (mean − std) | source |
 |---|---|---|---|---|
 | [elliemci/doom_health_gathering_supreme](https://huggingface.co/elliemci/doom_health_gathering_supreme) | 13.81 ± 4.52 | not recorded | 9.29 | [model card](https://huggingface.co/elliemci/doom_health_gathering_supreme/blob/main/README.md) |
-| [elliemci/deadly_corridor_experiment](https://huggingface.co/elliemci/deadly_corridor_experiment) | 8.92 ± 7.43 | not recorded | 1.49 | [model card](https://huggingface.co/elliemci/deadly_corridor_experiment/blob/main/README.md) |
+| [elliemci/deadly_corridor_experiment](https://huggingface.co/elliemci/deadly_corridor_experiment) | 8.92 ± 7.43 | 10 | 1.49 | [model card](https://huggingface.co/elliemci/deadly_corridor_experiment/blob/main/README.md); episodes: [notebook output](vizDoom.ipynb) |
 
 The two scenarios have different reward scales.
 
