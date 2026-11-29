@@ -23,14 +23,15 @@ from the course material.
 ## Skills (tools to use)
 - gh (PRs, checks, issues), hf CLI / huggingface_hub (read-only unless approved), ffmpeg + gifsicle
   (scripts/make_gifs.sh), nbformat / nbdime (notebooks), pytest (tests/), scripts/update_model_cards.py.
+- Local Python environment: venv/ activate with source venv/bin/activate
 
 ## Done when
-- [ ] Root README: gallery for every agent (GIF or labelled course preview, algorithm, result, HF link),
+- [x] Root README: gallery for every agent (GIF or labelled course preview, algorithm, result, HF link),
       "My work beyond the course" and "Course material" sections, how to reproduce.
 - [ ] Every unit folder has a README (goal, algorithm, results, GIF, HF link, how to run).
 - [ ] All HF model cards in the same format, numbers sourced from files, linked back to GitHub.
 - [ ] "My changes vs course" backed by a notebook diff for each unit that claims changes.
-- [ ] CI green on main; repo < 30 MB; personal-info scan clean.
+- [x] CI green on main; repo < 30 MB; personal-info scan clean.
 - [ ] Remaining ideas recorded as GitHub issues (TQC beyond 2M, normalize experiment).
 
 # Working rules for this repo (elliemci/deep-rl)

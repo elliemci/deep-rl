@@ -1,0 +1,60 @@
+{
+  "source": "dqn_spaceinvaders.db (Optuna SQLite storage, not committed)",
+  "study_name": "dqn_spaceinvaders",
+  "env": "SpaceInvadersNoFrameskip-v4",
+  "algorithm": "DQN",
+  "optuna_version": "4.5.0",
+  "direction": "maximize",
+  "n_trials": 7,
+  "trial_states": {
+    "complete": 6,
+    "running": 1
+  },
+  "trial_values": [
+    {
+      "trial": 0,
+      "value": 253.0
+    },
+    {
+      "trial": 1,
+      "value": 195.0
+    },
+    {
+      "trial": 2,
+      "value": 122.0
+    },
+    {
+      "trial": 3,
+      "value": 17.0
+    },
+    {
+      "trial": 4,
+      "value": 104.0
+    },
+    {
+      "trial": 5,
+      "value": 111.0
+    }
+  ],
+  "best_trial": 0,
+  "best_value": 253.0,
+  "best_params_sampled": {
+    "batch_size_pow": 3,
+    "exploration_final_eps": 0.035319688295412675,
+    "exploration_fraction": 0.13195381053882643,
+    "learning_rate": 0.00017341567515682135,
+    "net_arch": "medium",
+    "one_minus_gamma": 0.000136504236369798,
+    "subsample_steps": 1,
+    "target_update_interval": 26,
+    "train_freq": 3
+  },
+  "best_params_derived": {
+    "batch_size": 8,
+    "gamma": 0.9998634957636302
+  },
+  "not_recorded": [
+    "training steps per trial",
+    "number of evaluation episodes behind each value"
+  ]
+}
