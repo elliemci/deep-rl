@@ -28,9 +28,9 @@ from the course material.
 ## Done when
 - [x] Root README: gallery for every agent (GIF or labelled course preview, algorithm, result, HF link),
       "My work beyond the course" and "Course material" sections, how to reproduce.
-- [ ] Every unit folder has a README (goal, algorithm, results, GIF, HF link, how to run).
+- [x] Every unit folder has a README (goal, algorithm, results, GIF, HF link, how to run).
 - [ ] All HF model cards in the same format, numbers sourced from files, linked back to GitHub.
-- [ ] "My changes vs course" backed by a notebook diff for each unit that claims changes.
+- [x] "My changes vs course" backed by a notebook diff for each unit that claims changes.
 - [x] CI green on main; repo < 30 MB; personal-info scan clean.
 - [ ] Remaining ideas recorded as GitHub issues (TQC beyond 2M, normalize experiment).
 

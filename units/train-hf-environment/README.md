@@ -2,10 +2,6 @@
 
 Course material: the notebook comes from the [Hugging Face Deep RL Course](https://huggingface.co/learn/deep-rl-course/unitbonus1/introduction).
 
-![Huggy: course illustration, not my agent](https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/notebooks/unit-bonus1/huggy-cover.jpeg)
-
-*Course illustration, not my agent (image from the Hugging Face Deep RL Course).*
-
 ## Goal
 
 Train Huggy the dog to fetch a stick.
@@ -14,6 +10,15 @@ Train Huggy the dog to fetch a stick.
 
 PPO (Proximal Policy Optimization) with the [Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents) trainer: an
 on-policy actor-critic method that clips each policy update to keep it close to the previous policy.
+
+## Course baseline
+
+The course config trains PPO for 2,000,000 steps ([course notebook](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/notebooks/bonus-unit1/bonus-unit1.ipynb)).
+
+## My changes vs course
+
+**Follows the course notebook** ([course notebook](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/notebooks/bonus-unit1/bonus-unit1.ipynb)): the training config matches. The differences are Colab setup
+(accepting conda terms, directory listings) and filled-in train and push commands. Details: [`results/course_diff.md`](results/course_diff.md).
 
 ## Results
 
@@ -24,6 +29,16 @@ on-policy actor-critic method that clips each policy update to keep it close to 
 Source: [`run_logs/training_status.json`](https://huggingface.co/elliemci/ppo-Huggy/blob/main/run_logs/training_status.json) in the model repo.
 These are training-time mean rewards from the stochastic policy. A separate evaluation is not recorded.
 Hyperparameters are in the model repo's [`configuration.yaml`](https://huggingface.co/elliemci/ppo-Huggy/blob/main/configuration.yaml).
+
+## Preview
+
+![Huggy: course illustration, not my agent](https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/notebooks/unit-bonus1/huggy-cover.jpeg)
+
+*Course illustration, not my agent (image from the Hugging Face Deep RL Course).*
+
+## Hugging Face models
+
+[elliemci/ppo-Huggy](https://huggingface.co/elliemci/ppo-Huggy)
 
 ## How to run
 

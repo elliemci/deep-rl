@@ -172,8 +172,11 @@ mean reward 8.92 ± 7.43 (episodes not recorded)<br>
 
 ### TQC + HER on PandaPickAndPlace-v3
 
-The course trains A2C on this sparse-reward robot task, and my A2C agent did not learn it. I trained TQC with Hindsight
-Experience Replay through RL Zoo. **The task is not solved**, and this is a single training seed.
+The course trains A2C on PandaPickAndPlace as an optional extra and suggests TQC or SAC for harder tasks
+([course notebook](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/notebooks/unit6/unit6.ipynb)).
+I followed that suggestion: TQC+HER trained to 2M steps with resumable checkpoints, evaluated against the A2C agent (44.2% vs 3% success; sources:
+[500-episode file](units/unit6-a2c-robotics/results/eval_1M_vs_2M_500ep.json) for TQC+HER, [100-episode file](units/unit6-a2c-robotics/results/eval_results_100ep.json) for A2C).
+TQC was trained with Hindsight Experience Replay through RL Zoo. **The task is not solved**, and this is a single training seed.
 
 | agent | steps | evaluation episodes | success | mean reward ± std | source |
 |---|---|---|---|---|---|
@@ -188,14 +191,17 @@ Notebook, config and launcher: [`units/unit6-a2c-robotics`](units/unit6-a2c-robo
 
 ### PPO from scratch: longer retraining
 
-Writing `ppo.py` is the course's Unit 8 exercise. What I added is a longer run and a larger evaluation: after 4M steps the
+Writing `ppo.py` is the course's Unit 8 exercise. What I added: a Gymnasium port (`LunarLander-v3`), greedy-action evaluation,
+a `--load-model` option, and a longer run with a larger evaluation
+([diff against the course notebook](units/unit8a-ppo-from-scratch/results/course_diff.md)). After 4M steps the
 agent scores **239.42 ± 31.53** over 100 greedy episodes ([results.json](https://huggingface.co/elliemci/ppo-LunarLander-v1/blob/main/results.json));
 with sampled actions it scores 158.03 ± 22.29 over 10 episodes ([model card](https://huggingface.co/elliemci/ppo-LunarLander-v1)). My earlier published run scored
 4.57 ± 117.24 over 10 episodes ([results.json](https://huggingface.co/elliemci/ppo-LunarLander-v2-cleanRL/blob/main/results.json)). The two evaluations used different protocols.
 
 ### An extra VizDoom scenario
 
-Besides Health Gathering Supreme, I trained APPO on `doom_deadly_corridor`: mean reward 8.92 ± 7.43
+Besides Health Gathering Supreme: a course-suggested extra scenario (`doom_deadly_corridor`) that I trained and published,
+using APPO ([course page](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/hands-on-sf.mdx)): mean reward 8.92 ± 7.43
 ([model card](https://huggingface.co/elliemci/deadly_corridor_experiment); evaluation episodes not recorded).
 
 ### Hyperparameter search for DQN on SpaceInvaders
