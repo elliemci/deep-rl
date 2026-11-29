@@ -9,8 +9,8 @@ plus follow-up experiments. Each result below names the file it comes from.
 
 ## Agent gallery
 
-17 agents. The animations without a badge are my own agents. Cards badged "environment preview, not my agent" show
-or link to course images.
+17 agents on 15 cards: the first card also links two more LunarLander models. The animations without a badge are my own
+agents. Cards badged "environment preview, not my agent" show images that are not mine.
 Results are not comparable across environments, and the evaluation protocols differ (see each card).
 
 <table>
@@ -23,15 +23,9 @@ mean reward 273.36 ± 16.71 (10 episodes)<br>
 <sub>Source: <a href="https://huggingface.co/elliemci/ppo-LunarLander-v2/blob/main/results.json">results.json</a></sub><br>
 <sub><code>ppo-LunarLander-v2</code></sub><br>
 <a href="https://huggingface.co/elliemci/ppo-LunarLander-v2"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="ppo-LunarLander-v2 on Hugging Face"></a>
-</td>
-<td width="33%" valign="top">
-<img src="assets/gifs/ppo-LunarLander-v3.gif" width="100%" alt="PPO (Stable-Baselines3) agent on LunarLander-v3"><br>
-<b>LunarLander-v3</b><br>
-PPO (Stable-Baselines3)<br>
-mean reward 250.71 ± 18.42 (10 episodes)<br>
-<sub>Source: <a href="https://huggingface.co/elliemci/ppo-LunarLander-v3/blob/main/results.json">results.json</a></sub><br>
-<sub><code>ppo-LunarLander-v3</code></sub><br>
-<a href="https://huggingface.co/elliemci/ppo-LunarLander-v3"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="ppo-LunarLander-v3 on Hugging Face"></a>
+<br><sub>More LunarLander-v3 models:<br>
+<a href="https://huggingface.co/elliemci/ppo-LunarLander-v3">elliemci/ppo-LunarLander-v3</a> (PPO, Stable-Baselines3): 250.71 ± 18.42 (10 episodes), <a href="https://huggingface.co/elliemci/ppo-LunarLander-v3/blob/main/results.json">results.json</a><br>
+<a href="https://huggingface.co/elliemci/ppo-LunarLander-v1">elliemci/ppo-LunarLander-v1</a> (PPO from scratch): 239.42 ± 31.53 (100 episodes, greedy), <a href="https://huggingface.co/elliemci/ppo-LunarLander-v1/blob/main/results.json">results.json</a></sub>
 </td>
 <td width="33%" valign="top">
 <img src="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/notebooks/unit-bonus1/huggy-cover.jpeg" width="100%" alt="Huggy: environment preview, not my agent"><br>
@@ -43,8 +37,6 @@ training mean reward 3.79 at 2,000,007 steps<br>
 <sub><code>ppo-Huggy</code></sub><br>
 <a href="https://huggingface.co/elliemci/ppo-Huggy"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="ppo-Huggy on Hugging Face"></a>
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <img src="assets/gifs/q-FrozenLake-v1-4x4-noSlippery.gif" width="100%" alt="Tabular Q-learning agent on FrozenLake-v1 (4x4, not slippery)"><br>
 <b>FrozenLake-v1 (4x4, not slippery)</b><br>
@@ -54,6 +46,8 @@ mean reward 1.00 ± 0.00 (100 episodes)<br>
 <sub><code>q-FrozenLake-v1-4x4-noSlippery</code></sub><br>
 <a href="https://huggingface.co/elliemci/q-FrozenLake-v1-4x4-noSlippery"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="q-FrozenLake-v1-4x4-noSlippery on Hugging Face"></a>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <img src="assets/gifs/q-Taxi-v3-noRainy.gif" width="100%" alt="Tabular Q-learning agent on Taxi-v3 (not rainy)"><br>
 <b>Taxi-v3 (not rainy)</b><br>
@@ -72,8 +66,6 @@ mean reward 986.50 ± 474.08 (10 episodes, non-deterministic)<br>
 <sub><code>dqn-SpaceInvadersNoFrameskip-v4</code></sub><br>
 <a href="https://huggingface.co/elliemci/dqn-SpaceInvadersNoFrameskip-v4"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="dqn-SpaceInvadersNoFrameskip-v4 on Hugging Face"></a>
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <img src="assets/gifs/Reinforce-CartPole.gif" width="100%" alt="REINFORCE agent on CartPole-v1"><br>
 <b>CartPole-v1</b><br>
@@ -83,6 +75,8 @@ mean reward 500.00 ± 0.00 (50 episodes)<br>
 <sub><code>Reinforce-CartPole</code></sub><br>
 <a href="https://huggingface.co/elliemci/Reinforce-CartPole"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="Reinforce-CartPole on Hugging Face"></a>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <img src="assets/gifs/Reinforce-PixelCopter.gif" width="100%" alt="REINFORCE agent on Pixelcopter-PLE-v0"><br>
 <b>Pixelcopter-PLE-v0</b><br>
@@ -102,11 +96,10 @@ training mean reward 28.82 at 3,999,976 steps; final model (4,059,440 steps) not
 <sub><code>ppo-Snowball-Target</code></sub><br>
 <a href="https://huggingface.co/elliemci/ppo-Snowball-Target"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="ppo-Snowball-Target on Hugging Face"></a>
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
-<a href="https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit7/pyramids.gif">Pyramids course animation</a> (9.7 MB, too large to display here)<br>
+<img src="https://raw.githubusercontent.com/Unity-Technologies/ml-agents/release_22/docs/images/pyramids.png" width="100%" alt="Pyramids: environment preview, not my agent"><br>
 <img src="https://img.shields.io/badge/environment%20preview-not%20my%20agent-orange" alt="environment preview, not my agent"><br>
+<sub>Image: <a href="https://github.com/Unity-Technologies/ml-agents/blob/release_22/docs/Learning-Environment-Examples.md#pyramids">Unity ML-Agents</a> (<a href="https://github.com/Unity-Technologies/ml-agents/blob/release_22/LICENSE.md">Apache-2.0</a>)</sub><br>
 <b>Pyramids (Unity ML-Agents, no version id)</b><br>
 PPO + RND<br>
 training mean reward 1.90 at 3,000,006 steps<br>
@@ -114,6 +107,8 @@ training mean reward 1.90 at 3,000,006 steps<br>
 <sub><code>ppo-Pyramids</code></sub><br>
 <a href="https://huggingface.co/elliemci/ppo-Pyramids"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="ppo-Pyramids on Hugging Face"></a>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <img src="assets/gifs/a2c-PandaReachDense-v3.gif" width="100%" alt="A2C agent on PandaReachDense-v3"><br>
 <b>PandaReachDense-v3</b><br>
@@ -132,8 +127,6 @@ A2C (did not learn the task)<br>
 <sub><code>a2c-PandaPickAndPlace-v3</code></sub><br>
 <a href="https://huggingface.co/elliemci/a2c-PandaPickAndPlace-v3"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="a2c-PandaPickAndPlace-v3 on Hugging Face"></a>
 </td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <img src="assets/gifs/tqc-PandaPickAndPlace-v3.gif" width="100%" alt="TQC + HER (beyond the course) agent on PandaPickAndPlace-v3"><br>
 <b>PandaPickAndPlace-v3</b><br>
@@ -143,6 +136,8 @@ TQC + HER (beyond the course)<br>
 <sub><code>tqc-PandaPickAndPlace-v3</code></sub><br>
 <a href="https://huggingface.co/elliemci/tqc-PandaPickAndPlace-v3"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="tqc-PandaPickAndPlace-v3 on Hugging Face"></a>
 </td>
+</tr>
+<tr>
 <td width="33%" valign="top">
 <img src="assets/gifs/poca-SoccerTwos.gif" width="100%" alt="POCA with self-play agent on SoccerTwos (Unity ML-Agents, no version id)"><br>
 <b>SoccerTwos (Unity ML-Agents, no version id)</b><br>
@@ -152,17 +147,6 @@ self-play ELO 1531.96 (start 1200) at 11,000,010 steps<br>
 <sub><code>poca-SoccerTwos</code></sub><br>
 <a href="https://huggingface.co/elliemci/poca-SoccerTwos"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="poca-SoccerTwos on Hugging Face"></a>
 </td>
-<td width="33%" valign="top">
-<img src="assets/gifs/ppo-LunarLander-v1.gif" width="100%" alt="PPO from scratch agent on LunarLander-v3"><br>
-<b>LunarLander-v3</b><br>
-PPO from scratch<br>
-mean reward 239.42 ± 31.53 (100 episodes, greedy)<br>
-<sub>Source: <a href="https://huggingface.co/elliemci/ppo-LunarLander-v1/blob/main/results.json">results.json</a></sub><br>
-<sub><code>ppo-LunarLander-v1</code></sub><br>
-<a href="https://huggingface.co/elliemci/ppo-LunarLander-v1"><img src="https://huggingface.co/datasets/huggingface/badges/resolve/main/model-on-hf-sm.svg" alt="ppo-LunarLander-v1 on Hugging Face"></a>
-</td>
-</tr>
-<tr>
 <td width="33%" valign="top">
 <img src="assets/gifs/doom_health_gathering_supreme.gif" width="100%" alt="APPO (Sample Factory) agent on VizDoom doom_health_gathering_supreme"><br>
 <b>VizDoom doom_health_gathering_supreme</b><br>
@@ -233,7 +217,8 @@ are not recorded, so the study value is not comparable with the published agent'
 * **Not my work:** the DQN BeamRider agent that the Unit 3 notebook downloads is a pretrained model from the `sb3` organisation.
 * **Not my work:** the offline RL notebook runs a pretrained Decision Transformer
   (`edbeeching/decision-transformer-gym-hopper-expert`); I did not train it.
-* **Not my work:** the Huggy, SnowballTarget and Pyramids pictures are course images, shown as environment previews.
+* **Not my work:** the Huggy and SnowballTarget pictures are course images, and the Pyramids picture comes from the
+  [Unity ML-Agents documentation](https://github.com/Unity-Technologies/ml-agents/blob/release_22/docs/Learning-Environment-Examples.md#pyramids). All three are environment previews.
 
 ## Algorithms covered
 
@@ -285,4 +270,5 @@ pytest -m "not smoke and not network"
 
 This repository is licensed under [Apache-2.0](LICENSE). The notebooks are adapted from
 [huggingface/deep-rl-class](https://github.com/huggingface/deep-rl-class) (Apache-2.0). Course images are hotlinked from the
-Hugging Face Deep RL Course and are not covered by this licence.
+Hugging Face Deep RL Course and are not covered by this licence. The Pyramids image is hotlinked from
+[Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents/blob/release_22/LICENSE.md) (Apache-2.0, copyright Unity Technologies).

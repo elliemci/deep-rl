@@ -19,9 +19,10 @@ and helps when the environment's own reward is rare.
 
 *SnowballTarget: course illustration, not my agent (image from the Hugging Face Deep RL Course).*
 
-[Pyramids animation](https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit7/pyramids.gif) (9.7 MB, too large to display here)
+![Pyramids: environment preview, not my agent](https://raw.githubusercontent.com/Unity-Technologies/ml-agents/release_22/docs/images/pyramids.png)
 
-*Pyramids: course illustration, not my agent (from the Hugging Face Deep RL Course).*
+*Pyramids: environment preview, not my agent. Image: [Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents/blob/release_22/docs/Learning-Environment-Examples.md#pyramids)
+([Apache-2.0](https://github.com/Unity-Technologies/ml-agents/blob/release_22/LICENSE.md)).*
 
 ## Results
 
