@@ -2,10 +2,6 @@
 
 Course material: the notebook comes from the [Hugging Face Deep RL Course](https://huggingface.co/learn/deep-rl-course/unit7/introduction).
 
-![The trained SoccerTwos agent playing both teams](../../assets/gifs/poca-SoccerTwos.gif)
-
-*My trained agent playing both teams: a screen recording of the Hugging Face browser viewer.*
-
 ## Goal
 
 Train a team of two agents to score in the opposing goal and defend their own, in a 2-vs-2 soccer game.
@@ -15,6 +11,15 @@ Train a team of two agents to score in the opposing goal and defend their own, i
 POCA ([MA-POCA](https://arxiv.org/abs/2111.05992)) with self-play, using the
 [Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents) trainer: a shared critic sees the whole team during training to judge
 each agent's contribution, while the opponents are earlier snapshots of the same policy.
+
+## Course baseline
+
+There are no minimum results for certification, and the course recommends 5,000,000 training steps ([course page](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit7/hands-on.mdx)).
+
+## My changes vs course
+
+There is **no official course notebook** for this unit (it is given as a [course page](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit7/hands-on.mdx) with shell commands), so no changes are
+claimed. See [`results/course_diff.md`](results/course_diff.md).
 
 ## Results
 
@@ -26,6 +31,16 @@ Source: [`run_logs/training_status.json`](https://huggingface.co/elliemci/poca-S
 [`configuration.yaml`](https://huggingface.co/elliemci/poca-SoccerTwos/blob/main/configuration.yaml) in the model repo.
 ELO is measured against earlier snapshots of the same agent, so it is not a measure of strength against an outside opponent.
 Evaluation against a fixed baseline is not recorded.
+
+## Preview
+
+![The trained SoccerTwos agent playing both teams](../../assets/gifs/poca-SoccerTwos.gif)
+
+*My trained agent playing both teams: a screen recording of the Hugging Face browser viewer.*
+
+## Hugging Face models
+
+[elliemci/poca-SoccerTwos](https://huggingface.co/elliemci/poca-SoccerTwos)
 
 ## How to run
 

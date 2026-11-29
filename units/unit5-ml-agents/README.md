@@ -13,16 +13,23 @@ PPO with the [Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents) 
 [Random Network Distillation](https://arxiv.org/abs/1810.12894) (RND), a curiosity bonus that rewards visiting unfamiliar states
 and helps when the environment's own reward is rare.
 
-## Preview
+## Course baseline
 
-![SnowballTarget: course illustration, not my agent](https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit7/snowballtarget.gif)
+* Certification only asks you to push the trained models ([course page](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit5/hands-on.mdx)).
+* The [course page](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit5/hands-on.mdx) gives a preliminary SnowballTarget config with `max_steps` 200000 to be modified, and asks to set Pyramids
+  `max_steps` to 1,000,000.
 
-*SnowballTarget: course illustration, not my agent (image from the Hugging Face Deep RL Course).*
+## My changes vs course
 
-![Pyramids: environment preview, not my agent](https://raw.githubusercontent.com/Unity-Technologies/ml-agents/release_22/docs/images/pyramids.png)
+Compared with the [course notebook](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/notebooks/unit5/unit5.ipynb):
 
-*Pyramids: environment preview, not my agent. Image: [Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents/blob/release_22/docs/Learning-Environment-Examples.md#pyramids)
-([Apache-2.0](https://github.com/Unity-Technologies/ml-agents/blob/release_22/LICENSE.md)).*
+* Changes the Colab Python 3.10 setup: different install commands and pinned package versions.
+* Records an evaluation run and turns it into a video, and adds file and version checks.
+* The published configs record longer training: `max_steps` 5,000,000 for SnowballTarget
+  ([configuration.yaml](https://huggingface.co/elliemci/ppo-Snowball-Target/blob/main/configuration.yaml)) and 3,000,000 for Pyramids
+  ([configuration.yaml](https://huggingface.co/elliemci/ppo-Pyramids/blob/main/configuration.yaml)).
+
+Details: [`results/course_diff.md`](results/course_diff.md).
 
 ## Results
 
@@ -36,6 +43,21 @@ Source: `run_logs/training_status.json`
 [Pyramids](https://huggingface.co/elliemci/ppo-Pyramids/blob/main/run_logs/training_status.json)) and `configuration.yaml` in each model repo.
 These are training-time mean rewards from the stochastic policy. A separate evaluation is not recorded.
 The two environments have different reward scales, so their numbers are not comparable.
+
+## Preview
+
+![SnowballTarget: course illustration, not my agent](https://huggingface.co/datasets/huggingface-deep-rl-course/course-images/resolve/main/en/unit7/snowballtarget.gif)
+
+*SnowballTarget: course illustration, not my agent (image from the Hugging Face Deep RL Course).*
+
+![Pyramids: environment preview, not my agent](https://raw.githubusercontent.com/Unity-Technologies/ml-agents/release_22/docs/images/pyramids.png)
+
+*Pyramids: environment preview, not my agent. Image: [Unity ML-Agents](https://github.com/Unity-Technologies/ml-agents/blob/release_22/docs/Learning-Environment-Examples.md#pyramids)
+([Apache-2.0](https://github.com/Unity-Technologies/ml-agents/blob/release_22/LICENSE.md)).*
+
+## Hugging Face models
+
+[elliemci/ppo-Snowball-Target](https://huggingface.co/elliemci/ppo-Snowball-Target) · [elliemci/ppo-Pyramids](https://huggingface.co/elliemci/ppo-Pyramids)
 
 ## How to run
 

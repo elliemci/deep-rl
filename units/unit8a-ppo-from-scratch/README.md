@@ -1,8 +1,7 @@
 # Unit 8.1: PPO from scratch
 
 Course material: this is the course's [Unit 8 exercise](https://huggingface.co/learn/deep-rl-course/unit8/introduction), a PPO
-implementation following the [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) `ppo.py` design. What I added is a longer
-training run and a larger evaluation.
+implementation following the [CleanRL](https://docs.cleanrl.dev/rl-algorithms/ppo/) `ppo.py` design.
 
 ## Goal
 
@@ -13,9 +12,23 @@ Implement PPO in PyTorch and train it on Gymnasium's `LunarLander-v3`.
 PPO with generalized advantage estimation, a clipped policy loss and a clipped value loss. The actor and critic are separate
 networks, each with two hidden layers of 64 units.
 
-## Preview
+## Course baseline
 
-![ppo-LunarLander-v1 agent, trained with my PPO implementation](../../assets/gifs/ppo-LunarLander-v1.gif)
+* The [course notebook](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/notebooks/unit8/unit8_part1.ipynb) uses `gym==0.22` and `LunarLander-v2`, shows a 50,000-step training command and evaluates over
+  10 episodes with sampled actions.
+* Certification asks for a pushed model, with no minimum result ([course page](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/units/en/unit8/hands-on-cleanrl.mdx)).
+
+## My changes vs course
+
+Added or changed compared with the [course notebook](https://github.com/huggingface/deep-rl-class/blob/dbc53d83582884d06fb2a4b9e388405afdd34b18/notebooks/unit8/unit8_part1.ipynb):
+
+* Ports the code to Gymnasium and `LunarLander-v3`.
+* Adds greedy-action evaluation (`--greedy-eval`) over a configurable number of episodes (`--eval-episodes`, default 100).
+* Adds `--load-model` to start from, or only evaluate, a saved model.
+* Trains longer: 4,000,000 steps for the published weights ([model card](model_card_ppo-LunarLander-v1.md)).
+* Adds checks of sampled against greedy evaluation, a hand-written model card, and video upload cells.
+
+Details: [`results/course_diff.md`](results/course_diff.md).
 
 ## Results
 
@@ -27,6 +40,14 @@ networks, each with two hidden layers of 64 units.
 
 The two models were evaluated with different protocols. The 4M-step result is one training run with one seed.
 Training settings are in the [model card](model_card_ppo-LunarLander-v1.md).
+
+## Preview
+
+![ppo-LunarLander-v1 agent, trained with my PPO implementation](../../assets/gifs/ppo-LunarLander-v1.gif)
+
+## Hugging Face models
+
+[elliemci/ppo-LunarLander-v1](https://huggingface.co/elliemci/ppo-LunarLander-v1) · [elliemci/ppo-LunarLander-v2-cleanRL](https://huggingface.co/elliemci/ppo-LunarLander-v2-cleanRL)
 
 ## How to run
 
