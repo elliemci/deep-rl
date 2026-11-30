@@ -14,7 +14,7 @@ Compared with:
 |---|---|---|---|---|
 | 44 | 5 | 10 | 7 | 22 |
 
-604 of 944 compared lines appear in the course sources.
+596 of 950 compared lines appear in the course sources.
 
 ### Cell 3: added (22 of 24 lines not in the course)
 
@@ -97,7 +97,7 @@ eval_env = gym.make(args.env_id, render_mode='rgb_array')
 package_to_hub(repo_id=args.repo_id, model=agent, hyperparameters=args, eval_env=gym.make(args.env_id, render_
 ```
 
-### Cell 33: changed (68 of 343 lines not in the course)
+### Cell 33: changed (82 of 349 lines not in the course)
 
 
 ```text
@@ -107,7 +107,7 @@ val = str(val).lower()
 if val in ('y', 'yes', 't', 'true', 'on', '1'):
 return 1
 if val in ('n', 'no', 'f', 'false', 'off', '0'):
-... 62 more line(s) not shown
+... 76 more line(s) not shown
 ```
 
 ### Cell 34: added (1 of 1 lines not in the course)

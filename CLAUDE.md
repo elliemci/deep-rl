@@ -32,7 +32,7 @@ from the course material.
 - [x] All HF model cards in the same format, numbers sourced from files, linked back to GitHub.
 - [x] "My changes vs course" backed by a notebook diff for each unit that claims changes.
 - [x] CI green on main; repo < 30 MB; personal-info scan clean.
-- [ ] Remaining ideas recorded as GitHub issues (TQC beyond 2M, normalize experiment).
+- [x] Remaining ideas recorded as GitHub issues (TQC beyond 2M, normalize experiment).
 
 # Working rules for this repo (elliemci/deep-rl)
 
