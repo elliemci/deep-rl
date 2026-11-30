@@ -74,11 +74,10 @@ def test_card_format(name):
 @pytest.mark.parametrize("name", sorted(UNIT))
 def test_media(name):
     card = umc.CARDS[name]
-    video = "ppo-lunarlander-step_0_500.mp4" if name == "ppo-LunarLander-v3" else "replay.mp4"
     body = card["body"]
     assert re.findall(r"!\[[^\]]*\]\(([^)]*)\)", body) == ["replay.gif"]  # one clip per card
     assert not re.search(r"<(video|img|source|iframe)\b", body)
-    assert f"Full replay video: [{video}](https://huggingface.co/elliemci/{name}/blob/main/{video})" in body
+    assert f"Full replay video: [replay.mp4](https://huggingface.co/elliemci/{name}/blob/main/replay.mp4)" in body
     assert card["files"] == {"replay.gif": ROOT / f"assets/gifs/{name}.gif"} and card["files"]["replay.gif"].exists()
 
 
