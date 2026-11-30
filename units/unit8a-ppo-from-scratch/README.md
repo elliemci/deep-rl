@@ -27,6 +27,8 @@ Added or changed compared with the [course notebook](https://github.com/huggingf
 * Adds `--load-model` to start from, or only evaluate, a saved model.
 * Trains longer: 4,000,000 steps for the published weights ([model card](model_card_ppo-LunarLander-v1.md)).
 * Adds checks of sampled against greedy evaluation, a hand-written model card, and video upload cells.
+* Moves GAE and the clipped policy loss into `compute_gae` and `clipped_pg_loss`, with
+  [unit tests](../../tests/test_ppo.py); the maths is unchanged.
 
 Details: [`results/course_diff.md`](results/course_diff.md).
 

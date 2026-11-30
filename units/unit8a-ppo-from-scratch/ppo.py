@@ -419,6 +419,31 @@ def _add_logdir(local_path: Path, logdir: Path):
     shutil.copytree(logdir, repo_logdir)
 
 
+def compute_gae(rewards, values, dones, next_value, next_done, gamma, gae_lambda):
+  """GAE advantages for tensors of shape (num_steps, num_envs).
+  dones[t] is 1 if obs[t] starts a new episode; next_done is the same flag for the observation after the last step."""
+  num_steps = rewards.shape[0]
+  advantages = torch.zeros_like(rewards)
+  lastgaelam = 0
+  for t in reversed(range(num_steps)):
+    if t == num_steps - 1:
+      nextnonterminal = 1.0 - next_done
+      nextvalues = next_value
+    else:
+      nextnonterminal = 1.0 - dones[t + 1]
+      nextvalues = values[t + 1]
+    delta = rewards[t] + gamma * nextvalues * nextnonterminal - values[t]
+    advantages[t] = lastgaelam = delta + gamma * gae_lambda * nextnonterminal * lastgaelam
+  return advantages
+
+
+def clipped_pg_loss(advantages, ratio, clip_coef):
+  """PPO clipped policy loss: the mean of the larger of the unclipped and clipped negative objectives."""
+  pg_loss1 = -advantages * ratio
+  pg_loss2 = -advantages * torch.clamp(ratio, 1 - clip_coef, 1 + clip_coef)
+  return torch.max(pg_loss1, pg_loss2).mean() # max of negatives is the same as the paper min of positives
+
+
 if __name__ == "__main__":
   # parse command-line arguments, default values of not provided varibles are used
   args = parse_args()
@@ -554,17 +579,7 @@ if __name__ == "__main__":
       with torch.no_grad():
           next_value = agent.get_value(next_obs).reshape(1, -1)
           if args.gae:
-              advantages = torch.zeros_like(rewards).to(device)
-              lastgaelam = 0
-              for t in reversed(range(args.num_steps)):
-                  if t == args.num_steps - 1:
-                      nextnonterminal = 1.0 - next_done
-                      nextvalues = next_value
-                  else:
-                      nextnonterminal = 1.0 - dones[t + 1]
-                      nextvalues = values[t + 1]
-                  delta = rewards[t] + args.gamma * nextvalues * nextnonterminal - values[t]
-                  advantages[t] = lastgaelam = delta + args.gamma * args.gae_lambda * nextnonterminal * lastgaelam
+              advantages = compute_gae(rewards, values, dones, next_value, next_done, args.gamma, args.gae_lambda)
               returns = advantages + values # ppo implementation which is different than the regular implementation returns - values
           else:
               returns = torch.zeros_like(rewards).to(device)
@@ -617,9 +632,7 @@ if __name__ == "__main__":
                   mb_advantages = (mb_advantages - mb_advantages.mean()) / (mb_advantages.std() + 1e-8) # small scalar value to prevent divisio by 0
 
               # Policy loss
-              pg_loss1 = -mb_advantages * ratio
-              pg_loss2 = -mb_advantages * torch.clamp(ratio, 1 - args.clip_coef, 1 + args.clip_coef)
-              pg_loss = torch.max(pg_loss1, pg_loss2).mean() # max of negatives is the same as the paper min of positives
+              pg_loss = clipped_pg_loss(mb_advantages, ratio, args.clip_coef)
 
               # Value loss
               newvalue = newvalue.view(-1)
