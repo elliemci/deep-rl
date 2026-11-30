@@ -29,9 +29,9 @@ model-index:
 
 The environment is **LunarLander-v3**; "v1" in the repo name is only a name.
 
-<video controls autoplay loop muted width="480" src="https://huggingface.co/elliemci/ppo-LunarLander-v1/resolve/main/replay.mp4"></video>
-
 ![replay](replay.gif)
+
+Full replay video: [replay.mp4](https://huggingface.co/elliemci/ppo-LunarLander-v1/blob/main/replay.mp4)
 
 ## Task
 

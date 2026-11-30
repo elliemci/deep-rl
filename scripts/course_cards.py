@@ -25,9 +25,9 @@ def card(repo, title, unit, task, algorithm, results, training, usage, expect, e
     body = f"""
 # {title}
 
-{intro}<video controls autoplay loop muted width="480" src="{HF}/{repo}/resolve/main/{video}"></video>
+{intro}![replay](replay.gif)
 
-![replay](replay.gif)
+Full replay video: [{video}]({HF}/{repo}/blob/main/{video})
 
 ## Task
 
