@@ -21,13 +21,13 @@ def table(head, rows):
     return "\n".join("| " + " | ".join(str(c) for c in row) + " |" for row in lines)
 
 
-def card(repo, title, unit, task, algorithm, results, training, usage, expect, env, video="replay.mp4", intro=""):
+def card(repo, title, unit, task, algorithm, results, training, usage, expect, env, intro=""):
     body = f"""
 # {title}
 
 {intro}![replay](replay.gif)
 
-Full replay video: [{video}]({HF}/{repo}/blob/main/{video})
+Full replay video: [replay.mp4]({HF}/{repo}/blob/main/replay.mp4)
 
 ## Task
 
@@ -53,7 +53,7 @@ Full replay video: [{video}]({HF}/{repo}/blob/main/{video})
 
 [GitHub: units/{unit}]({GITHUB}/tree/main/units/{unit})
 """
-    return dict(keep_header=True, body=body, expect=expect, env=env, unit=unit, video=video, message=MESSAGE,
+    return dict(keep_header=True, body=body, expect=expect, env=env, unit=unit, message=MESSAGE,
                 files={"replay.gif": ROOT / f"assets/gifs/{repo}.gif"})
 
 
@@ -70,15 +70,15 @@ CARDS = {}
 # ---------------------------------------------------------------- Stable-Baselines3: PPO on LunarLander
 
 U1 = "unit1-ppo-lunarlander"
-for repo, result, expect, nb, versions, video in (
+for repo, result, expect, nb, versions in (
     ("ppo-LunarLander-v2", "273.36 ± 16.71", "273.36 +/- 16.71", "lunarlander",
-     "Gymnasium 1.2.1, PyTorch 2.8.0, Python 3.12.12", "replay.mp4"),
+     "Gymnasium 1.2.1, PyTorch 2.8.0, Python 3.12.12"),
     ("ppo-LunarLander-v3", "250.71 ± 18.42", "250.71 +/- 18.42", "lunarlander_ppoipynb",
-     "Gymnasium 1.2.0, PyTorch 2.8.0, Python 3.12.11", "ppo-lunarlander-step_0_500.mp4"),
+     "Gymnasium 1.2.0, PyTorch 2.8.0, Python 3.12.11"),
 ):
     note = "" if repo.endswith("v3") else 'The environment is **LunarLander-v3**; "v2" in the repo name is only a name.\n\n'
     CARDS[repo] = card(
-        repo, "**PPO** agent playing **LunarLander-v3**", U1, intro=note, env="LunarLander-v3", video=video, expect=expect,
+        repo, "**PPO** agent playing **LunarLander-v3**", U1, intro=note, env="LunarLander-v3", expect=expect,
         task=f"Land the lunar module between the flags (`LunarLander-v3`, Gymnasium, discrete actions). {course(1)}.",
         algorithm="Proximal Policy Optimization (PPO) from Stable-Baselines3 with `MlpPolicy`.",
         results=table(["mean reward ± std", "episodes", "actions", "source"],
