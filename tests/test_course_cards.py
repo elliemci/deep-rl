@@ -75,8 +75,10 @@ def test_card_format(name):
 def test_media(name):
     card = umc.CARDS[name]
     video = "ppo-lunarlander-step_0_500.mp4" if name == "ppo-LunarLander-v3" else "replay.mp4"
-    assert f'src="https://huggingface.co/elliemci/{name}/resolve/main/{video}"' in card["body"]
-    assert "![replay](replay.gif)" in card["body"]
+    body = card["body"]
+    assert re.findall(r"!\[[^\]]*\]\(([^)]*)\)", body) == ["replay.gif"]  # one clip per card
+    assert not re.search(r"<(video|img|source|iframe)\b", body)
+    assert f"Full replay video: [{video}](https://huggingface.co/elliemci/{name}/blob/main/{video})" in body
     assert card["files"] == {"replay.gif": ROOT / f"assets/gifs/{name}.gif"} and card["files"]["replay.gif"].exists()
 
 
